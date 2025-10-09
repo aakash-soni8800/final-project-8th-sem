@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>💇‍♀️ Prism Salon Booking — Updated 💅</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0e0f13;
+      --card:#141622;
+      --card-2:#1b1f33;
+      --glow:#6ee7ff;
+      --accent:#ff7ad9;
+      --ok:#22c55e;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --text:#e8edf6;
+      --muted:#93a1b3;
+      --radius:22px;
+      --shadow: 0 15px 40px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background: radial-gradient(1200px 800px at 80% -10%, rgba(110,231,255,.15), transparent),
+      radial-gradient(900px 600px at 10% 110%, rgba(255,122,217,.12), transparent), var(--bg);
+      color:var(--text); font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow-x:hidden;
+      cursor: auto; /* simple system cursor (no animation) */
+    }
+
+    /* App shell */
+    .app{
+      max-width:1200px; margin:0 auto; padding:32px 18px 64px;
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px;
+    }
+    .brand{ display:flex; align-items:center; gap:12px }
+    .logo{
+      width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg, var(--glow), var(--accent));
+      box-shadow: 0 12px 30px rgba(110,231,255,.25), 0 12px 30px rgba(255,122,217,.15);
+    }
+    h1{ font-family:Orbitron, Poppins, sans-serif; font-weight:800; letter-spacing:.5px; margin:0; }
+    .pill{
+      padding:6px 12px; border-radius:999px; background:linear-gradient(135deg, rgba(110,231,255,.08), rgba(255,122,217,.08));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+      color:var(--muted); font-weight:600; font-size:12px;
+    }
+    .header-actions{ display:flex; gap:8px; align-items:center }
+
+    /* Panels */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)), var(--card);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding:20px; backdrop-filter: blur(6px);
+      transform-style:preserve-3d; perspective:800px; position:relative;
+    }
+    .card:hover{ box-shadow: 0 25px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(110,231,255,.2) inset; }
+
+    /* Auth layout - left side title included; chips removed */
+    .auth{ display:grid; grid-template-columns: 1.2fr 1fr; gap:24px; align-items:start; }
+    .hero{ min-height:420px; display:grid; place-items:center; overflow:hidden; position:relative; padding:20px }
+    .scene{
+      width:100%; height:100%; border-radius:var(--radius); position:relative; overflow:hidden;
+      background: radial-gradient(1200px 600px at -10% 0%, rgba(110,231,255,.12), transparent), radial-gradient(900px 600px at 110% 100%, rgba(255,122,217,.12), transparent), linear-gradient(180deg, #0d0e12, #0b0d14);
+      display:flex; align-items:center; justify-content:center; flex-direction:column;
+    }
+    .salon-title{
+      text-align:left; width:100%;
+      color:var(--text); font-weight:800; font-family:Orbitron, system-ui; font-size:34px; margin-bottom:12px;
+      padding-left:18px;
+    }
+    .login{
+      display:flex; flex-direction:column; gap:14px;
+    }
+    .row{ display:flex; gap:10px; }
+    label{ font-weight:600; font-size:12px; color:var(--muted) }
+    input, select, textarea{
+      width:100%; background:#0d0f17; color:var(--text); border-radius:14px; border:1px solid rgba(255,255,255,.08);
+      padding:12px 14px; outline:none;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.02);
+    }
+    input:focus, select:focus, textarea:focus{ box-shadow:0 0 0 2px rgba(110,231,255,.35), inset 0 0 0 1px rgba(255,255,255,.08) }
+
+    .btn{
+      background:linear-gradient(135deg, var(--glow), var(--accent));
+      border:none; color:#0a0c12; font-weight:800; padding:12px 18px; border-radius:14px; cursor:pointer;
+      box-shadow: 0 15px 35px rgba(110,231,255,.25), 0 15px 35px rgba(255,122,217,.15);
+    }
+    .btn.secondary{ background:linear-gradient(135deg, #20273b, #1c2236); color:var(--text); box-shadow: var(--shadow) }
+    .btn.small{ padding:8px 12px; font-size:12px; border-radius:12px }
+
+    .grid{ display:grid; gap:16px }
+    .grid.shops{ grid-template-columns:repeat(2, 1fr) }
+    .grid.services{ grid-template-columns:repeat(3, 1fr) }
+
+    .shop-card{ position:relative; overflow:hidden; cursor:pointer }
+    .shop-banner{ height:120px; border-radius:14px; background-size:cover; background-position:center; margin-bottom:10px }
+    .shop-name{ font-weight:800; font-size:18px; margin:0 0 6px }
+    .shop-meta{ font-size:12px; color:var(--muted); margin-bottom:6px }
+
+    .service-card{ display:flex; flex-direction:column; gap:8px; cursor:pointer }
+    .service-card .img{ height:110px; border-radius:12px; background:#0a0c12 center/cover no-repeat }
+    .price{ font-weight:800 }
+
+    .toolbar{ display:flex; gap:8px; align-items:center; justify-content:space-between; margin:10px 0 }
+    .toolbar .left, .toolbar .right{ display:flex; gap:8px; align-items:center }
+
+    /* Tabs */
+    .tabs{ display:flex; gap:6px; margin:10px 0 16px }
+    .tab{ padding:10px 14px; border-radius:12px; background:#0d1020; color:var(--muted); font-weight:700; cursor:pointer; border:1px solid rgba(255,255,255,.06) }
+    .tab.active{ color:#0a0c12; background:linear-gradient(135deg, var(--glow), var(--accent)); }
+
+    .notice{ padding:12px 14px; border-radius:12px; background:rgba(110,231,255,.08); color:#b2f1ff; border:1px dashed rgba(110,231,255,.35) }
+    .warn{ background:rgba(245,158,11,.12); color:#fed7aa; border-color:rgba(245,158,11,.45) }
+
+    /* Lists */
+    .list{ display:flex; flex-direction:column; gap:10px }
+    .list .item{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px; border:1px solid rgba(255,255,255,.06); border-radius:12px; background:#0c0f19 }
+    .list .item input[type="number"]{ width:110px }
+
+    .badge{ position:absolute; top:-6px; right:-6px; background:var(--danger); color:#fff; font-size:10px; font-weight:800; border-radius:999px; padding:3px 6px }
+
+    /* Notification panel */
+    #notifPanel{ position:fixed; right:18px; top:80px; z-index:4000; width:360px; max-height:60vh; overflow:auto; display:none; }
+
+    /* Modal */
+    .modal-overlay{ position:fixed; inset:0; background:rgba(3,6,12,.6); display:grid; place-items:center; z-index:5000; padding:20px }
+    .modal-card{ width:100%; max-width:720px; border-radius:16px; padding:18px; background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)), var(--card); box-shadow:0 30px 80px rgba(0,0,0,.6) }
+    .modal-actions{ display:flex; gap:10px; justify-content:flex-end; margin-top:12px }
+
+    .muted { color:var(--muted); font-size:13px }
+
+    @media (max-width: 980px){
+      .auth{ grid-template-columns: 1fr; }
+      .grid.services{ grid-template-columns:repeat(2, 1fr) }
+      #notifPanel{ right:8px; left:8px; top:70px; width:auto; }
+    }
+    @media (max-width: 640px){
+      .grid.services{ grid-template-columns:1fr }
+      .grid.shops{ grid-template-columns:1fr }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header>
+      <div class="brand"><div class="logo"></div><div>
+        <h1>💇‍♀️ Prism Salon Suite 💅</h1>
+        <div class="pill">Realistic 3D • Admin + User</div>
+      </div></div>
+      <div class="header-actions">
+        <span id="activeUser" class="pill">Not logged in</span>
+        <button class="btn small" id="logoutBtn" style="display:none">Logout</button>
+      </div>
+    </header>
+
+    <!-- AUTH VIEW -->
+    <section id="view-auth" class="auth">
+      <div class="card hero">
+        <div class="scene" id="scene">
+          <!-- removed the 3 boxes as requested; left only title -->
+          <div class="salon-title">✨ Prism Salon — सुंदरता और स्टाइल ✨</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">Login</h2>
+        <form class="login" id="loginForm">
+          <div class="row">
+            <label style="width:110px">Login as</label>
+            <select id="role">
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="row">
+            <label style="width:110px">Username</label>
+            <input id="username" placeholder="Enter username" required />
+          </div>
+          <div class="row" id="passwordRow">
+            <label style="width:110px">Password</label>
+            <input id="password" type="password" placeholder="Enter password" required />
+          </div>
+          <div class="row" style="align-items:center; gap:8px">
+            <label style="width:110px"></label>
+            <label style="display:flex; gap:8px; align-items:center"><input type="checkbox" id="saveCred"> Save password</label>
+          </div>
+
+          <div class="row" style="justify-content:space-between; align-items:center">
+            <button class="btn" type="submit">Login</button>
+            <div style="display:flex; gap:8px; align-items:center">
+              <button type="button" id="showCredsBtn" class="btn small secondary">Show creds</button>
+              <!-- single guest button inside login card (next to creds button) -->
+              <button type="button" id="guestBtn" class="btn small">Guest</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- USER VIEW -->
+    <section id="view-user" style="display:none">
+      <div class="toolbar" style="position:relative">
+        <div class="left">
+          <div class="pill bell" id="notifBell" title="Notifications">
+            🔔 Notifications <span class="badge" id="notifCount" style="display:none">0</span>
+          </div>
+        </div>
+        <div class="right">
+          <button class="btn small" id="myBookingsBtn">My Bookings</button>
+        </div>
+      </div>
+
+      <div id="user-home" class="grid shops"></div>
+
+      <div id="user-shop" style="display:none">
+        <div class="toolbar">
+          <div class="left">
+            <button class="btn small secondary" id="backToShops">⟵ Back to Shops</button>
+          </div>
+          <div class="right">
+            <span class="pill" id="activeShopMeta">—</span>
+          </div>
+        </div>
+        <div class="grid services" id="serviceGrid"></div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-top:0">Book Services</h3>
+
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px">
+            <button id="toggleMultiBtn" class="btn small secondary">Enable Multi-select</button>
+            <div class="muted">Selected: <span id="selCount">0</span> • Total: ₹<span id="selTotal">0</span> • Duration: <span id="selDuration">0</span> min</div>
+          </div>
+
+          <form class="grid" style="grid-template-columns: repeat(4, 1fr); gap:12px" id="bookingForm">
+            <div style="grid-column:1 / -1">
+              <label>Services</label>
+              <select id="bookingService" size="4" required></select>
+              <div class="muted">Click a card or select from the list. Use multi-select when enabled.</div>
+            </div>
+            <div>
+              <label>Date</label>
+              <input type="date" id="bookingDate" required />
+            </div>
+            <div>
+              <label>Time</label>
+              <input type="time" id="bookingTime" required />
+            </div>
+            <div>
+              <label>Your Name</label>
+              <input id="bookingName" placeholder="e.g., Aakash" required />
+            </div>
+            <div>
+              <label>Contact No.</label>
+              <input id="bookingContact" placeholder="Phone number" required />
+            </div>
+            <div style="grid-column: 1 / -1; display:flex; gap:10px; align-items:center; justify-content:space-between">
+              <input id="bookingNotes" placeholder="Notes (optional)" />
+              <button class="btn" type="submit">Confirm Booking</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="shopPayment" class="card" style="margin-top:12px; display:none">
+          <h4 style="margin-top:0">Pay at Shop</h4>
+          <div id="shopQRWrap" style="display:flex; gap:12px; align-items:center">
+            <img id="shopQR" src="" alt="Shop QR" style="width:120px; height:120px; object-fit:contain; display:block; border-radius:12px; border:1px solid rgba(255,255,255,.06)" />
+            <div style="color:var(--muted)">Scan to pay for services at this shop (if available).</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="user-bookings" style="display:none">
+        <div class="toolbar">
+          <div class="left">
+            <button class="btn small secondary" id="closeBookings">Close</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">My Bookings</h3>
+          <div class="list" id="bookingList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="view-admin" style="display:none">
+      <div class="tabs">
+        <div class="tab active" data-tab="shops">Shops</div>
+        <div class="tab" data-tab="services">Services</div>
+        <div class="tab" data-tab="payments">Payments</div>
+        <div class="tab" data-tab="reminders">Reminders</div>
+      </div>
+
+      <!-- Shops list (name + booking counts) -->
+      <div id="tab-shops">
+        <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px">
+          <button class="btn small" id="addShopBtn">+ Add Shop</button>
+          <div class="muted">Total bookings: <strong id="adminTotalBookings">0</strong></div>
+        </div>
+        <div class="grid shops" id="adminShops"></div>
+
+        <div id="shopFormCard" class="card" style="margin-top:12px; display:none">
+          <h3 style="margin-top:0">Add / Edit Shop</h3>
+          <form id="shopForm" class="grid" style="grid-template-columns:repeat(2,1fr); gap:12px">
+            <input type="hidden" id="shopId" />
+            <div>
+              <label>Shop Name</label>
+              <input id="shopName" placeholder="Prism Cuts — Sector 17" required />
+            </div>
+            <div>
+              <label>Banner URL / Path</label>
+              <input id="shopBanner" placeholder="/images/shops/sector17.jpg" />
+              <div class="muted">Or upload a banner image</div>
+              <input type="file" id="shopBannerFile" accept="image/*" style="margin-top:8px" />
+            </div>
+            <div>
+              <label>Default QR (optional)</label>
+              <input id="shopQRInput" placeholder="/images/qr-shop1.png" />
+              <div class="muted">Upload QR in Payments tab (admin only)</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center">
+              <button class="btn" type="submit">Save Shop</button>
+              <button class="btn secondary" id="cancelShop" type="button">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Services manager -->
+      <div id="tab-services" style="display:none">
+        <div class="toolbar">
+          <div class="left">
+            <label>Choose Shop</label>
+            <select id="adminShopSelect"></select>
+          </div>
+          <div class="right">
+            <button class="btn small" id="addServiceBtn">+ Add Service</button>
+          </div>
+        </div>
+        <div class="list" id="adminServiceList"></div>
+
+        <div class="card" style="margin-top:14px">
+          <h3 style="margin-top:0">Add / Edit Service</h3>
+          <form id="serviceForm" class="grid" style="grid-template-columns: repeat(4, 1fr); gap:12px">
+            <input type="hidden" id="serviceId" />
+            <div>
+              <label>Service Name</label>
+              <input id="serviceName" placeholder="Haircut" required />
+            </div>
+            <div>
+              <label>Price (₹)</label>
+              <input id="servicePrice" type="number" min="0" step="1" required />
+            </div>
+            <div>
+              <label>Duration (min)</label>
+              <input id="serviceDuration" type="number" min="10" step="5" value="30" required />
+            </div>
+            <div>
+              <label>Image URL / Path</label>
+              <input id="serviceImg" placeholder="/images/haircut.jpg" />
+              <div class="muted">Or upload an image for this service</div>
+              <input type="file" id="serviceImgFile" accept="image/*" style="margin-top:8px" />
+            </div>
+            <div style="grid-column: 1 / -1; display:flex; gap:10px; justify-content:space-between">
+              <input id="serviceDesc" placeholder="Short description (optional)" />
+              <div style="display:flex; gap:8px">
+                <button class="btn" type="submit">Save</button>
+                <button class="btn secondary" id="resetServiceForm" type="button">Reset</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Payments / QR per shop (admin only upload) -->
+      <div id="tab-payments" style="display:none">
+        <div class="toolbar">
+          <div class="left">
+            <label>Choose Shop</label>
+            <select id="paymentShopSelect"></select>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Shop Payment QR (Admin)</h3>
+          <div class="grid" style="grid-template-columns:1fr 1fr; gap:16px">
+            <div>
+              <label>QR Image URL / Path</label>
+              <input id="qrInput" placeholder="/images/qr-shop1.png" />
+              <div class="muted">Upload an image from your device to save as shop QR</div>
+              <input type="file" id="qrFile" accept="image/*" style="margin-top:8px" />
+              <div style="margin-top:12px; display:flex; gap:8px">
+                <button class="btn" id="saveQR">Save QR</button>
+                <button class="btn secondary" id="clearQR">Clear</button>
+              </div>
+            </div>
+            <div class="card" style="min-height:220px; display:grid; place-items:center">
+              <img id="qrPreview" alt="QR Preview" style="max-width:220px; max-height:220px; display:none; border-radius:12px; border:1px solid rgba(255,255,255,.08)"/>
+              <div id="qrEmpty" class="notice warn" style="display:block">QR not set — add an image URL or upload a QR to preview.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reminders & Admin booking acceptance -->
+      <div id="tab-reminders" style="display:none">
+        <div class="card">
+          <h3 style="margin-top:0">Bookings (Admin) — accept to complete</h3>
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px">
+            <label>Filter by Shop</label>
+            <select id="reminderShopFilter"></select>
+            <button class="btn small" id="sendBulkToday">Send Reminders for Today</button>
+          </div>
+          <div class="list" id="reminderList"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Notification panel -->
+  <div id="notifPanel" class="card">
+    <h3 style="margin:0 0 10px">Your Notifications</h3>
+    <div id="notifList" class="list"></div>
+  </div>
+
+  <!-- Modal placeholder -->
+  <div id="modalRoot" style="display:none"></div>
+
+  <script>
+    /* ---------------------------- State + Storage --------------------------- */
+    const Storage = {
+      key: 'prism-salon-state-v1',
+      credKey: 'prism-credentials-v1',
+      load(){ try{ return JSON.parse(localStorage.getItem(this.key)) || null } catch{ return null } },
+      save(data){ localStorage.setItem(this.key, JSON.stringify(data)) },
+      loadCred(){ try{ return JSON.parse(localStorage.getItem(this.credKey)) || null } catch{ return null } },
+      saveCred(c){ localStorage.setItem(this.credKey, JSON.stringify(c)) },
+      clearCred(){ localStorage.removeItem(this.credKey) }
+    }
+
+    const DefaultData = () => ({
+      shops: [
+        { id:'s1', name:'Prism Cuts — Sector 17', banner:'/images/shops/sector17.jpg', qr:'', services:[
+          {id:'sv1', name:'Haircut', price:299, duration:30, img:'/images/services/haircut.jpg', desc:'Classic or trendy cuts'},
+          {id:'sv2', name:'Beard Trim', price:199, duration:20, img:'/images/services/beard.jpg', desc:'Sharp lines & fade'},
+          {id:'sv3', name:'Hair Color', price:899, duration:90, img:'/images/services/color.jpg', desc:'Global / streaks'}
+        ]},
+        { id:'s2', name:'Prism Luxe — Elante Mall', banner:'/images/shops/elante.jpg', qr:'', services:[
+          {id:'sv1', name:'Haircut', price:349, duration:35, img:'/images/services/haircut2.jpg', desc:'Premium stylist'},
+          {id:'sv4', name:'Head Massage', price:399, duration:25, img:'/images/services/massage.jpg', desc:'Relax & unwind'}
+        ]},
+        { id:'s3', name:'Prism Studio — IT Park', banner:'/images/shops/itpark.jpg', qr:'', services:[
+          {id:'sv1', name:'Haircut', price:279, duration:30, img:'/images/services/haircut3.jpg', desc:'Quick office cut'},
+          {id:'sv2', name:'Beard Trim', price:179, duration:15, img:'/images/services/beard2.jpg', desc:'Express groom'}
+        ]},
+        { id:'s4', name:'Prism Her — Sec 22', banner:'/images/shops/sec22.jpg', qr:'', services:[
+          {id:'sv5', name:'Hair Spa', price:799, duration:60, img:'/images/services/spa.jpg', desc:'Nourish & shine'},
+          {id:'sv6', name:'Blow Dry', price:299, duration:20, img:'/images/services/blowdry.jpg', desc:'Smooth & style'}
+        ]},
+      ],
+      bookings: [], // {id, user, shopId, serviceIds:[], date, time, name, contact, notes, total, duration, payment:{status, qr}}
+      notifications: {}, // key username -> [{id, message, ts, read:false}]
+    })
+
+    let state = Storage.load() || DefaultData()
+
+    const $$ = sel => document.querySelector(sel)
+    const $$$ = sel => Array.from(document.querySelectorAll(sel))
+
+    /* ------------------------------- Auth Flow ------------------------------ */
+    const viewAuth = $$('#view-auth')
+    const viewUser = $$('#view-user')
+    const viewAdmin = $$('#view-admin')
+    const activeUserEl = $$('#activeUser')
+    const logoutBtn = $$('#logoutBtn')
+    const notifPanel = $$('#notifPanel')
+    const notifList = $$('#notifList')
+    const notifBell = $$('#notifBell')
+    const notifCount = $$('#notifCount')
+    const guestBtn = $$('#guestBtn') // single guest button inside login card
+    const showCredsBtn = $$('#showCredsBtn')
+
+    let session = { role:null, username:null }
+
+    function setSession(role, username){
+      session = { role, username };
+      activeUserEl.textContent = `${role ? role.toUpperCase() : 'GUEST'}: ${username || '—'}`
+      logoutBtn.style.display = role ? 'inline-flex' : 'none'
+      viewAuth.style.display = role ? 'none' : 'grid'
+      viewUser.style.display = (role === 'user' || role === 'guest') ? 'block' : 'none'
+      viewAdmin.style.display = role === 'admin' ? 'block' : 'none'
+      notifPanel.style.display = 'none'
+      if(role==='user') renderUserHome()
+      if(role==='guest') renderUserHome()
+      if(role==='admin') renderAdmin()
+    }
+
+    // Prefill saved credentials (if any)
+    (function prefillCred(){
+      const cred = Storage.loadCred()
+      if(!cred) return
+      $$('#username').value = cred.username || ''
+      $$('#password').value = cred.password || ''
+      $$('#saveCred').checked = !!cred.saved
+    })()
+
+    // Login: strict credential check
+    $$('#loginForm').addEventListener('submit', (e)=>{
+      e.preventDefault()
+      const role = $$('#role').value
+      const u = $$('#username').value.trim()
+      const p = $$('#password').value.trim()
+      const save = $$('#saveCred').checked
+
+      if(role === 'admin'){
+        if(u === 'admin' && p === 'admin'){
+          setSession('admin','admin')
+          if(save) Storage.saveCred({ username:u, password:p, saved:true }); else Storage.clearCred()
+        } else {
+          return showModal('Login failed','<div class="notice warn">Admin credentials are admin / admin</div>',[{label:'Close', action: closeModal}])
+        }
+      } else {
+        // user role must be user/user123
+        if(u === 'user' && p === 'user123'){
+          setSession('user', 'user')
+          state.notifications['user'] = state.notifications['user'] || []
+          Storage.save(state)
+          if(save) Storage.saveCred({ username:u, password:p, saved:true }); else Storage.clearCred()
+        } else {
+          return showModal('Login failed','<div class="notice warn">User credentials are user / user123</div>',[{label:'Close', action: closeModal}])
+        }
+      }
+    })
+
+    logoutBtn.addEventListener('click', ()=> setSession(null, null))
+
+    // Guest button behavior:
+    // - If nobody logged, clicking logs in as guest and shows modal
+    // - If someone logged in, clicking shows current session (role/username)
+    guestBtn.addEventListener('click', ()=>{
+      if(!session.role){
+        setSession('guest','guest')
+        showModal('Guest mode', '<div class="notice">You are logged in as <strong>guest</strong>. Guests can browse but cannot book. To book, login as the User (user / user123).</div>', [{label:'Close', action: closeModal}])
+        return
+      } else {
+        // show who is logged (role + username)
+        showModal('Current session', `<div class="muted">Role: <strong>${session.role}</strong></div><div class="muted">Username: <strong>${session.username}</strong></div>`, [{label:'Close', action: closeModal}])
+      }
+    })
+
+    // showCredsBtn (explicit helper)
+    showCredsBtn.addEventListener('click', ()=>{
+      showModal('Demo credentials', `<div class="muted">User: <strong>user</strong> / <strong>user123</strong></div><div class="muted">Admin: <strong>admin</strong> / <strong>admin</strong></div>`, [{label:'Close', action: closeModal}])
+    })
+
+    /* --------------------------------- USER -------------------------------- */
+    const userHome = $$('#user-home')
+    const userShop = $$('#user-shop')
+    const serviceGrid = $$('#serviceGrid')
+    const bookingService = $$('#bookingService')
+    const bookingForm = $$('#bookingForm')
+    const activeShopMeta = $$('#activeShopMeta')
+    const myBookingsBtn = $$('#myBookingsBtn')
+    const userBookingsView = $$('#user-bookings')
+    const closeBookings = $$('#closeBookings')
+    const bookingList = $$('#bookingList')
+    const shopQR = $$('#shopQR')
+    const shopQRWrap = $$('#shopPayment')
+
+    const selCountEl = $$('#selCount')
+    const selTotalEl = $$('#selTotal')
+    const selDurationEl = $$('#selDuration')
+    const toggleMultiBtn = $$('#toggleMultiBtn')
+
+    let currentShopId = null
+    let multiEnabled = false
+
+    function renderUserHome(){
+      userBookingsView.style.display='none'
+      userShop.style.display='none'
+      userHome.style.display='grid'
+      userHome.innerHTML = ''
+      state.shops.slice(0,4).forEach(shop=>{
+        const card = document.createElement('div')
+        card.className='card shop-card tilt'
+        card.innerHTML = `
+          <div class="shop-banner" style="background-image:url('${shop.banner||''}')"></div>
+          <h3 class="shop-name">${shop.name}</h3>
+          <div class="shop-meta">${shop.services.length} services • Click to view</div>
+          <button class="btn small">Enter Shop</button>
+        `
+        card.querySelector('button').onclick = ()=> openShop(shop.id)
+        userHome.appendChild(card)
+      })
+      applyTilt()
+    }
+
+    function openShop(shopId){
+      currentShopId = shopId
+      const shop = state.shops.find(s=>s.id===shopId)
+      if(!shop) return
+      userHome.style.display='none'
+      userShop.style.display='block'
+      activeShopMeta.textContent = `${shop.name} • ${shop.services.length} services available`
+      serviceGrid.innerHTML=''
+      bookingService.innerHTML=''
+      shop.services.forEach(s=>{
+        const c = document.createElement('div')
+        c.className='card service-card tilt'
+        c.innerHTML = `
+          <div class="img" style="background-image:url('${s.img||''}')"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <div>
+              <div style="font-weight:800">${s.name}</div>
+              <div class="pill" style="display:inline-block; margin-top:6px">${s.duration} min</div>
+            </div>
+            <div class="price">₹${s.price}</div>
+          </div>
+          <div style="color:var(--muted); font-size:12px">${s.desc||''}</div>
+        `
+        c.addEventListener('click', ()=>{
+          const opt = Array.from(bookingService.options).find(o=>o.value===s.id)
+          if(!opt) return
+          if(multiEnabled) opt.selected = !opt.selected
+          else {
+            Array.from(bookingService.options).forEach(o=> o.selected = false)
+            opt.selected = true
+          }
+          bookingService.dispatchEvent(new Event('change'))
+          highlightSelectedServices()
+        })
+        serviceGrid.appendChild(c)
+        const opt = document.createElement('option')
+        opt.value = s.id; opt.textContent = `${s.name} — ₹${s.price}`; bookingService.appendChild(opt)
+      })
+      if(shop.qr){ shopQR.src = shop.qr; shopQRWrap.style.display='block' } else { shopQR.src=''; shopQRWrap.style.display='none' }
+      updateSelectionSummary()
+      applyTilt()
+    }
+
+    $$('#backToShops').onclick = renderUserHome
+
+    // Toggle multi-select
+    toggleMultiBtn.addEventListener('click', ()=>{
+      multiEnabled = !multiEnabled
+      if(multiEnabled){
+        bookingService.multiple = true
+        bookingService.size = Math.min(6, bookingService.options.length || 4)
+        toggleMultiBtn.textContent = 'Disable Multi-select'
+      } else {
+        bookingService.multiple = false
+        bookingService.size = 4
+        toggleMultiBtn.textContent = 'Enable Multi-select'
+        const selected = Array.from(bookingService.selectedOptions).map(o=>o.value)
+        if(selected.length>1){
+          const keep = selected[selected.length-1]
+          Array.from(bookingService.options).forEach(o=> o.selected = (o.value===keep))
+        }
+      }
+      updateSelectionSummary()
+    })
+
+    function updateSelectionSummary(){
+      const shop = state.shops.find(s=>s.id===currentShopId)
+      if(!shop){ selCountEl.textContent = '0'; selTotalEl.textContent='0'; selDurationEl.textContent='0'; return }
+      const selectedIds = Array.from(bookingService.selectedOptions).map(o=>o.value)
+      const services = selectedIds.map(id => shop.services.find(ss=>ss.id===id)).filter(Boolean)
+      const total = services.reduce((s,x)=>s + Number(x.price||0), 0)
+      const duration = services.reduce((s,x)=>s + Number(x.duration||0), 0)
+      selCountEl.textContent = services.length
+      selTotalEl.textContent = total
+      selDurationEl.textContent = duration
+    }
+
+    function highlightSelectedServices(){
+      const selected = Array.from(bookingService.selectedOptions).map(o=>o.value)
+      $$$('.service-card').forEach(card=>{
+        const title = card.querySelector('div[style*="font-weight:800"]')
+        if(!title) return
+        const name = title.textContent.trim()
+        const opt = Array.from(bookingService.options).find(o=>o.textContent.includes(name))
+        if(opt && selected.includes(opt.value)) card.style.boxShadow = '0 30px 60px rgba(110,231,255,.12)'; else card.style.boxShadow = ''
+      })
+    }
+    bookingService.addEventListener('change', ()=>{ highlightSelectedServices(); updateSelectionSummary() })
+
+    bookingForm.addEventListener('submit', (e)=>{
+      e.preventDefault()
+      // Booking only permitted for role 'user'
+      if(session.role !== 'user'){
+        return showModal('Login required', '<div class="notice warn">Please login as a User (user / user123) to make bookings. Guests cannot book.</div>', [{label:'Close', action: closeModal}])
+      }
+
+      const shop = state.shops.find(s=>s.id===currentShopId)
+      if(!shop) return showModal('Error','<div class="notice warn">Select a shop first</div>',[{label:'Close', action:closeModal}])
+
+      const selectedIds = Array.from(bookingService.selectedOptions).map(o=>o.value)
+      if(!selectedIds.length) return showModal('Select services','<div class="notice warn">Please choose at least one service.</div>',[{label:'Close', action:closeModal}])
+
+      const contact = $$('#bookingContact').value.trim()
+      if(!contact) return showModal('Missing','<div class="notice warn">Please enter contact number.</div>', [{label:'Close', action:closeModal}])
+
+      const services = selectedIds.map(id => shop.services.find(ss=>ss.id===id)).filter(Boolean)
+      const total = services.reduce((s,x)=>s + Number(x.price||0), 0)
+      const duration = services.reduce((s,x)=>s + Number(x.duration||0), 0)
+
+      const bookDraft = {
+        id: 'b'+Date.now(),
+        user: session.username,
+        shopId: shop.id,
+        serviceIds: selectedIds,
+        date: $$('#bookingDate').value,
+        time: $$('#bookingTime').value,
+        name: $$('#bookingName').value,
+        contact,
+        notes: $$('#bookingNotes').value,
+        total,
+        duration,
+        payment: { status: 'unpaid', qr: null }
+      }
+      if(!bookDraft.date || !bookDraft.time) return showModal('Missing', '<div class="notice warn">Pick a date & time</div>', [{label:'Close', action:closeModal}])
+
+      const servListHtml = services.map(s=>`<div style="display:flex; justify-content:space-between; gap:12px"><div>${s.name}<div class="muted">${s.duration} min</div></div><div>₹${s.price}</div></div>`).join('')
+      const modalHtml = `
+        <div>
+          <strong>Your booking</strong>
+          <div style="margin-top:8px">${servListHtml}</div>
+          <div style="margin-top:8px" class="pill">Total: ₹${total} • Duration: ${duration} min</div>
+          <div style="margin-top:12px">
+            <strong>When</strong>
+            <div class="muted">${bookDraft.date} • ${bookDraft.time}</div>
+          </div>
+          <div style="margin-top:12px">
+            <strong>Contact</strong>
+            <div class="muted">${bookDraft.name} • ${bookDraft.contact}</div>
+          </div>
+          <div style="margin-top:12px">
+            <strong>Payment</strong>
+            <div class="muted">Users cannot upload QR. Use shop QR below (if set) or confirm without payment.</div>
+            <div style="margin-top:8px">
+              ${shop.qr ? `<div><img src="${shop.qr}" style="width:160px;height:160px;border-radius:8px;border:1px solid rgba(255,255,255,.06)"></div>` : `<div class="notice warn">Shop QR not set</div>`}
+            </div>
+          </div>
+        </div>
+      `
+      showModal('Confirm booking', modalHtml, [
+        { label: 'Confirm & Use Shop QR (if present)', action: ()=> {
+            if(shop.qr){ bookDraft.payment = { status: 'paid-via-shop-qr', qr: shop.qr, ts: Date.now() } }
+            state.bookings.push(bookDraft)
+            Storage.save(state)
+            state.notifications[bookDraft.user] = state.notifications[bookDraft.user] || []
+            state.notifications[bookDraft.user].push({ id:'n'+Date.now()+Math.random(), message: `Booking confirmed: ${services.map(s=>s.name).join(', ')} on ${bookDraft.date} ${bookDraft.time}`, ts: Date.now(), read:false })
+            Storage.save(state)
+            closeModal()
+            showModal('Booking confirmed', `<div class="notice">Your booking is confirmed ✅</div>
+              <div style="margin-top:10px"><strong>Booking ID:</strong> ${bookDraft.id}<div class="muted">${services.map(s=>s.name).join(', ')}</div><div style="margin-top:8px" class="pill">Total: ₹${bookDraft.total}</div></div>`, [{label:'Close', action: closeModal}])
+            bookingForm.reset(); updateSelectionSummary()
+          }},
+        { label: 'Confirm without payment', action: ()=> {
+            bookDraft.payment = { status: 'unpaid', qr: null }
+            state.bookings.push(bookDraft)
+            Storage.save(state)
+            state.notifications[bookDraft.user] = state.notifications[bookDraft.user] || []
+            state.notifications[bookDraft.user].push({ id:'n'+Date.now()+Math.random(), message: `Booking confirmed: ${services.map(s=>s.name).join(', ')} on ${bookDraft.date} ${bookDraft.time}`, ts: Date.now(), read:false })
+            Storage.save(state)
+            closeModal()
+            showModal('Booking confirmed', `<div class="notice">Your booking is confirmed ✅</div>
+              <div style="margin-top:10px"><strong>Booking ID:</strong> ${bookDraft.id}<div class="muted">${services.map(s=>s.name).join(', ')}</div><div style="margin-top:8px" class="pill">Total: ₹${bookDraft.total}</div></div>`, [{label:'Close', action: closeModal}])
+            bookingForm.reset(); updateSelectionSummary()
+          }},
+        { label: 'Cancel', action: closeModal, style: 'secondary' }
+      ])
+    })
+
+    // Notifications panel logic
+    notifBell.addEventListener('click', ()=>{
+      notifPanel.style.display = notifPanel.style.display==='none' ? 'block' : 'none'
+      renderNotifications()
+    })
+    function renderNotifications(){
+      if(!session.username) return
+      const list = state.notifications[session.username]||[]
+      notifList.innerHTML=''
+      list.slice().reverse().forEach(n=>{
+        const d = document.createElement('div')
+        d.className='item'
+        d.innerHTML = `<div style="max-width:70%">${n.message}<div style="font-size:11px; color:var(--muted)">${new Date(n.ts).toLocaleString()}</div></div>
+          <button class="btn small secondary">Mark read</button>`
+        d.querySelector('button').onclick = ()=>{ n.read = true; Storage.save(state); renderNotifications() }
+        notifList.appendChild(d)
+      })
+      const unread = list.filter(x=>!x.read).length
+      notifCount.textContent = unread
+      notifCount.style.display = unread ? 'inline-block' : 'none'
+    }
+
+    myBookingsBtn.onclick = ()=>{ userShop.style.display='none'; userBookingsView.style.display='block'; renderMyBookings() }
+    closeBookings.onclick = ()=>{ userBookingsView.style.display='none'; userHome.style.display='grid' }
+
+    function renderMyBookings(){
+      const my = state.bookings.filter(b=>b.user===session.username)
+      bookingList.innerHTML=''
+      if(!my.length){ bookingList.innerHTML = '<div class="notice">No bookings yet.</div>'; return }
+      my.slice().reverse().forEach(b=>{
+        const shop = state.shops.find(s=>s.id===b.shopId)
+        const services = (b.serviceIds||[]).map(id => (shop && shop.services.find(s=>s.id===id)) || {name:'Unknown', price:0})
+        const serviceNames = services.map(s=>s.name).join(', ')
+        const item = document.createElement('div')
+        item.className='item'
+        item.innerHTML = `<div><div style="font-weight:800">${serviceNames}</div>
+          <div style="font-size:12px; color:var(--muted)">${shop ? shop.name : '—'}</div>
+          <div class="pill" style="display:inline-block; margin-top:6px">${b.date} • ${b.time}</div>
+          <div class="muted" style="margin-top:6px">Total: ₹${b.total} • Payment: ${b.payment?.status || 'unpaid'}</div>
+          <div class="muted" style="margin-top:6px">Contact: ${b.contact || '—'}</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px">
+            <button class="btn small secondary">Cancel</button>
+            ${b.payment && b.payment.qr ? `<img src="${b.payment.qr}" style="width:72px;height:72px;border-radius:8px;border:1px solid rgba(255,255,255,.06)">` : ''}
+          </div>`
+        item.querySelector('.btn.small.secondary').onclick = ()=>{ if(confirm('Cancel booking?')){ state.bookings = state.bookings.filter(x=>x.id!==b.id); Storage.save(state); renderMyBookings() } }
+        bookingList.appendChild(item)
+      })
+    }
+
+    /* -------------------------------- ADMIN -------------------------------- */
+    const adminTabs = $$$('#view-admin .tab')
+    const tabMap = { shops: $$('#tab-shops'), services: $$('#tab-services'), payments: $$('#tab-payments'), reminders: $$('#tab-reminders') }
+
+    adminTabs.forEach(t=> t.addEventListener('click', ()=>{
+      adminTabs.forEach(x=>x.classList.remove('active')); t.classList.add('active')
+      Object.values(tabMap).forEach(el=> el.style.display='none')
+      tabMap[t.dataset.tab].style.display='block'
+      if(t.dataset.tab==='services') renderAdminServices()
+      if(t.dataset.tab==='payments') syncPaymentUI()
+      if(t.dataset.tab==='reminders') renderReminders()
+    }))
+
+    const adminShops = $$('#adminShops')
+    const adminShopSelect = $$('#adminShopSelect')
+    const adminServiceList = $$('#adminServiceList')
+    const serviceForm = $$('#serviceForm')
+    const adminTotalBookingsEl = $$('#adminTotalBookings')
+
+    function renderAdmin(){
+      adminShops.innerHTML=''
+      state.shops.forEach(s=>{
+        const count = state.bookings.filter(b=>b.shopId===s.id).length
+        const c = document.createElement('div')
+        c.className='card tilt'
+        c.innerHTML = `<div style="font-weight:800; font-size:18px">${s.name}</div>
+           <div class="shop-meta">${s.services.length} services • ${count} booking(s)</div>
+           <div style="display:flex; gap:8px; flex-wrap:wrap">
+             <button class="btn small" data-act="open" >Manage Services</button>
+             <button class="btn small secondary" data-act="qr" >Payment QR</button>
+             <button class="btn small secondary" data-act="editshop">Edit Shop</button>
+           </div>`
+        c.querySelector('[data-act="open"]').onclick = ()=>{ switchAdminTab('services'); adminShopSelect.value=s.id; renderAdminServices() }
+        c.querySelector('[data-act="qr"]').onclick = ()=>{ switchAdminTab('payments'); $$('#paymentShopSelect').value=s.id; syncPaymentUI() }
+        c.querySelector('[data-act="editshop"]').onclick = ()=>{ openEditShop(s) }
+        adminShops.appendChild(c)
+      })
+      applyTilt()
+
+      // dropdowns
+      refreshDropdowns()
+      adminTotalBookingsEl.textContent = state.bookings.length
+
+      renderAdminServices()
+      syncPaymentUI()
+    }
+
+    function switchAdminTab(name){
+      adminTabs.forEach(x=>x.classList.remove('active'))
+      adminTabs.find(x=>x.dataset.tab===name).classList.add('active')
+      Object.values(tabMap).forEach(el=> el.style.display='none')
+      tabMap[name].style.display='block'
+    }
+
+    // Add Shop
+    $$('#addShopBtn').addEventListener('click', ()=>{ openEditShop(null) })
+    $$('#cancelShop').addEventListener('click', ()=>{ $$('#shopFormCard').style.display='none' })
+
+    function openEditShop(shop){
+      $$('#shopFormCard').style.display = 'block'
+      if(shop){
+        $$('#shopId').value = shop.id
+        $$('#shopName').value = shop.name
+        $$('#shopBanner').value = shop.banner || ''
+        $$('#shopQRInput').value = shop.qr || ''
+      } else {
+        $$('#shopId').value = ''
+        $$('#shopName').value = ''
+        $$('#shopBanner').value = ''
+        $$('#shopQRInput').value = ''
+      }
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
+    }
+
+    $$('#shopForm').addEventListener('submit', async (e)=>{
+      e.preventDefault()
+      const id = $$('#shopId').value || ('s'+Date.now())
+      const payload = {
+        id,
+        name: $$('#shopName').value.trim() || 'Untitled Shop',
+        banner: $$('#shopBanner').value.trim(),
+        qr: $$('#shopQRInput').value.trim(),
+        services: []
+      }
+      // banner file upload (admin)
+      const fBanner = $$('#shopBannerFile')
+      if(fBanner && fBanner.files && fBanner.files[0]){
+        try{ payload.banner = await readFileAsDataURL(fBanner.files[0]) } catch(e){}
+      }
+      const i = state.shops.findIndex(x=>x.id===id)
+      if(i>-1){ payload.services = state.shops[i].services || []; state.shops[i] = payload }
+      else { state.shops.push(payload) }
+      Storage.save(state)
+      $$('#shopFormCard').style.display='none'
+      renderAdmin()
+      showModal('Saved','<div class="notice">Shop saved</div>', [{label:'Close', action: closeModal}])
+    })
+
+    // Services list
+    function renderAdminServices(){
+      const shop = state.shops.find(s=>s.id===adminShopSelect.value) || state.shops[0]
+      if(!shop) return
+      adminShopSelect.value = shop.id
+      adminServiceList.innerHTML=''
+      if(!shop.services.length){ adminServiceList.innerHTML = '<div class="notice warn">This shop has no services. Add one below.</div>' }
+      shop.services.forEach(s=>{
+        const item = document.createElement('div')
+        item.className='item'
+        item.innerHTML = `
+          <div style="display:flex; gap:10px; align-items:center">
+            <img src="${s.img||''}" alt="" style="width:56px; height:56px; border-radius:10px; object-fit:cover; background:#0a0c12"/>
+            <div>
+              <div style="font-weight:800">${s.name}</div>
+              <div style="font-size:12px; color:var(--muted)">${s.duration} min • ${s.desc||''}</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center">
+            <input type="number" min="0" value="${s.price}" />
+            <button class="btn small">Update ₹</button>
+            <button class="btn small secondary">Edit</button>
+            <button class="btn small secondary" style="background:linear-gradient(135deg,#3b0d12,#1c2236); border:1px solid rgba(255,255,255,.08)" data-del>Delete</button>
+          </div>
+        `
+        const priceInput = item.querySelector('input')
+        item.querySelector('.btn').onclick = ()=>{ s.price = Number(priceInput.value||0); Storage.save(state); renderAdminServices() }
+        item.querySelectorAll('.btn.small.secondary')[0].onclick = ()=>{ loadServiceForm(s, shop.id) }
+        item.querySelector('[data-del]').onclick = ()=>{ if(confirm('Delete this service?')){ shop.services = shop.services.filter(x=>x.id!==s.id); Storage.save(state); renderAdminServices() } }
+        adminServiceList.appendChild(item)
+      })
+    }
+
+    adminShopSelect.addEventListener('change', renderAdminServices)
+
+    // Add/Edit service form
+    function loadServiceForm(svc, shopId){
+      $$('#serviceId').value = svc?.id || ''
+      $$('#serviceName').value = svc?.name || ''
+      $$('#servicePrice').value = svc?.price ?? ''
+      $$('#serviceDuration').value = svc?.duration ?? 30
+      $$('#serviceImg').value = svc?.img || ''
+      $$('#serviceDesc').value = svc?.desc || ''
+      adminShopSelect.value = shopId || adminShopSelect.value
+      switchAdminTab('services')
+      setTimeout(()=>{ document.getElementById('serviceForm').scrollIntoView({behavior:'smooth', block:'center'}) }, 120)
+    }
+
+    $$('#resetServiceForm').onclick = ()=> loadServiceForm(null)
+
+    // wire add service button to clear form and preselect shop
+    $$('#addServiceBtn').addEventListener('click', ()=>{
+      $$('#serviceId').value=''
+      $$('#serviceName').value=''
+      $$('#servicePrice').value=''
+      $$('#serviceDuration').value='30'
+      $$('#serviceImg').value=''
+      $$('#serviceDesc').value=''
+      switchAdminTab('services')
+      renderAdminServices()
+      setTimeout(()=>{ document.getElementById('serviceName').focus() }, 80)
+    })
+
+    serviceForm.addEventListener('submit', async (e)=>{
+      e.preventDefault()
+      const shop = state.shops.find(s=>s.id===adminShopSelect.value)
+      if(!shop) return showModal('Error','<div class="notice warn">No shop selected</div>',[{label:'Close', action: closeModal}])
+      const id = $$('#serviceId').value || ('sv'+Date.now())
+      const payload = {
+        id,
+        name: $$('#serviceName').value.trim(),
+        price: Number($$('#servicePrice').value||0),
+        duration: Number($$('#serviceDuration').value||30),
+        img: $$('#serviceImg').value.trim(),
+        desc: $$('#serviceDesc').value.trim()
+      }
+      // if service image file uploaded, read and use
+      const sFile = $$('#serviceImgFile')
+      if(sFile && sFile.files && sFile.files[0]){
+        try{ payload.img = await readFileAsDataURL(sFile.files[0]) } catch(e){}
+      }
+      const i = shop.services.findIndex(x=>x.id===id)
+      if(i>-1) shop.services[i]=payload; else shop.services.push(payload)
+      Storage.save(state)
+      showModal('Saved','<div class="notice">Service saved!</div>', [{label:'Close', action: closeModal}])
+      loadServiceForm(null)
+      renderAdminServices()
+    })
+
+    /* ------------------------------ Payments QR ----------------------------- */
+    const paymentShopSelect = $$('#paymentShopSelect')
+    const qrInput = $$('#qrInput')
+    const qrPreview = $$('#qrPreview')
+    const qrEmpty = $$('#qrEmpty')
+    const qrFile = $$('#qrFile')
+
+    function syncPaymentUI(){
+      const shop = state.shops.find(s=>s.id===paymentShopSelect.value) || state.shops[0]
+      if(!shop) return
+      paymentShopSelect.value = shop.id
+      qrInput.value = shop.qr || ''
+      qrPreview.src = shop.qr || ''
+      qrPreview.style.display = shop.qr ? 'block' : 'none'
+      qrEmpty.style.display = shop.qr ? 'none' : 'block'
+    }
+
+    paymentShopSelect.addEventListener('change', syncPaymentUI)
+    $$('#saveQR').onclick = async ()=>{
+      const shop = state.shops.find(s=>s.id===paymentShopSelect.value); if(!shop) return
+      if(qrFile && qrFile.files && qrFile.files[0]) {
+        try{ shop.qr = await readFileAsDataURL(qrFile.files[0]) } catch(e){}
+      } else {
+        shop.qr = qrInput.value.trim()
+      }
+      Storage.save(state); syncPaymentUI(); showModal('Saved','<div class="notice">QR saved for shop</div>', [{label:'Close', action: closeModal}])
+    }
+    $$('#clearQR').onclick = ()=>{ const shop = state.shops.find(s=>s.id===paymentShopSelect.value); shop.qr = ''; Storage.save(state); syncPaymentUI() }
+
+    /* -------------------------------- Reminders ----------------------------- */
+    const reminderList = $$('#reminderList')
+    const reminderShopFilter = $$('#reminderShopFilter')
+
+    function renderReminders(){
+      const shopFilter = reminderShopFilter.value
+      const nowStr = new Date().toISOString().slice(0,10)
+      reminderList.innerHTML = ''
+      const shops = shopFilter === 'all' ? state.shops : [ state.shops.find(s=>s.id===shopFilter) ].filter(Boolean)
+      shops.forEach(s=>{
+        const bookings = state.bookings.filter(b=>b.shopId===s.id).sort((a,b)=> (a.date+a.time).localeCompare(b.date+b.time))
+        if(bookings.length === 0){
+          const rowEmpty = document.createElement('div')
+          rowEmpty.className = 'item'
+          rowEmpty.innerHTML = `<div><strong>${s.name}</strong><div class="muted">No pending bookings</div></div>`
+          reminderList.appendChild(rowEmpty)
+        } else {
+          bookings.forEach(b=>{
+            const svcNames = (b.serviceIds||[]).map(id=> {
+              const ss = s.services.find(x=>x.id===id); return ss ? ss.name : id
+            }).join(', ')
+            const row = document.createElement('div')
+            row.className = 'item'
+            row.innerHTML = `<div style="display:flex; flex-direction:column">
+              <strong>${svcNames}</strong>
+              <span class="muted">${s.name} • ${b.date} • ${b.time}</span>
+              <span class="muted">User: ${b.user} • Contact: ${b.contact || '—'}</span>
+              <div class="muted" style="margin-top:6px">ID: ${b.id}</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center">
+              <button class="btn small" data-accept="${b.id}">Accept (complete)</button>
+            </div>`
+            row.querySelector('button').onclick = ()=> {
+              if(confirm('Mark this booking as completed? This will remove it.')){
+                state.bookings = state.bookings.filter(x=>x.id!==b.id)
+                Storage.save(state)
+                renderReminders()
+                renderAdmin()
+                showModal('Completed', `<div class="notice">Booking ${b.id} marked as completed and removed.</div>`, [{label:'Close', action: closeModal}])
+              }
+            }
+            reminderList.appendChild(row)
+          })
+        }
+      })
+    }
+
+    reminderShopFilter.addEventListener('change', renderReminders)
+    $$('#sendBulkToday').onclick = ()=>{
+      const today = new Date().toISOString().slice(0,10)
+      const todays = state.bookings.filter(b=> b.date===today)
+      todays.forEach(b=>{
+        const shop = state.shops.find(s=>s.id===b.shopId)
+        sendReminder(b.user, `Today: ${(b.serviceIds||[]).join(', ')} at ${shop ? shop.name : ''} • ${b.time}`)
+      })
+      showModal('Sent', `<div class="notice">Sent ${todays.length} reminder(s) for today</div>`, [{label:'Close', action: closeModal}])
+    }
+
+    function sendReminder(username, message){
+      state.notifications[username] = state.notifications[username] || []
+      state.notifications[username].push({ id:'n'+Date.now()+Math.random(), message, ts: Date.now(), read:false })
+      Storage.save(state)
+      if(session.role==='user' && session.username===username){ renderNotifications() }
+    }
+
+    /* --------------------------- 3D Tilt interaction ------------------------ */
+    function applyTilt(){
+      $$$('.tilt').forEach(card=>{
+        const r = 8
+        const onMove = (e)=>{
+          const b = card.getBoundingClientRect()
+          const px = (e.clientX - b.left) / b.width
+          const py = (e.clientY - b.top) / b.height
+          const rx = (py - .5) * -r
+          const ry = (px - .5) * r
+          card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`
+        }
+        const onLeave = ()=>{ card.style.transform = 'rotateX(0) rotateY(0)' }
+        card.addEventListener('mousemove', onMove)
+        card.addEventListener('mouseleave', onLeave)
+      })
+    }
+
+    /* ---------------------------- Modal utilities -------------------------- */
+    const modalRoot = $$('#modalRoot')
+    function showModal(title, html, actions=[]){
+      modalRoot.innerHTML = ''
+      modalRoot.style.display = 'block'
+      const overlay = document.createElement('div')
+      overlay.className = 'modal-overlay'
+      overlay.innerHTML = `<div class="modal-card">
+        <div style="display:flex; align-items:center; justify-content:space-between">
+          <h3 style="margin:0">${title}</h3>
+          <button class="btn small" id="closeModalBtn">✕</button>
+        </div>
+        <div style="margin-top:12px">${html}</div>
+        <div class="modal-actions" id="modalActions"></div>
+      </div>`
+      modalRoot.appendChild(overlay)
+      const actionsWrap = overlay.querySelector('#modalActions')
+      actions.forEach(a=>{
+        const btn = document.createElement('button')
+        btn.textContent = a.label
+        btn.className = a.style === 'secondary' ? 'btn small secondary' : 'btn small'
+        btn.onclick = ()=> a.action && a.action()
+        actionsWrap.appendChild(btn)
+      })
+      overlay.querySelector('#closeModalBtn').onclick = closeModal
+      overlay.addEventListener('click', (ev)=>{ if(ev.target===overlay) closeModal() })
+    }
+    function closeModal(){ modalRoot.innerHTML=''; modalRoot.style.display='none' }
+
+    /* ---------------------------- Utilities -------------------------- */
+    function readFileAsDataURL(file){
+      return new Promise((res, rej)=>{
+        const fr = new FileReader()
+        fr.onload = ()=> res(fr.result)
+        fr.onerror = ()=> rej('err')
+        fr.readAsDataURL(file)
+      })
+    }
+
+    function refreshDropdowns(){
+      try{
+        adminShopSelect.innerHTML = state.shops.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')
+        $$('#paymentShopSelect').innerHTML = adminShopSelect.innerHTML
+        $$('#reminderShopFilter').innerHTML = '<option value="all">All Shops</option>' + adminShopSelect.innerHTML
+      } catch(e){}
+    }
+
+    // initial render
+    refreshDropdowns()
+    renderUserHome()
+  </script>
+</body>
+</html>
